@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Christmas Surprise for Vaibhav 🎄</title>
+
+  <!-- Google Fonts: Playfair Display (elegant serif), Caveat (handwritten letter), Inter (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#0a1912',
+              900: '#10281d',
+              800: '#173829',
+              700: '#204c38',
+            },
+            burgundy: {
+              950: '#2e0b13',
+              900: '#4a121f',
+              800: '#6b1b2d',
+              700: '#8a253b',
+            },
+            cream: {
+              50: '#fdfaf3',
+              100: '#f8f1e1',
+              200: '#efe2c6',
+            },
+            gold: {
+              200: '#f2de9b',
+              300: '#e6c96c',
+              400: '#d4af37',
+              500: '#b89228',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================
+       HIDE SCROLLBARS (Keep scrolling smooth)
+       ========================================== */
+    html, body {
+      -ms-overflow-style: none;  /* IE & Edge */
+      scrollbar-width: none;     /* Firefox */
+      scroll-behavior: smooth;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;             /* Chrome, Safari, Opera */
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(138, 37, 59, 0.34), transparent 46%),
+        radial-gradient(circle at 82% 88%, rgba(212, 175, 55, 0.2), transparent 46%),
+        radial-gradient(circle at 50% 50%, rgba(16, 40, 29, 0.9), #0a1912 100%);
+      color: #f8f1e1;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Full-screen snowfall canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Twinkling Christmas string lights at top */
+    .lights-wire {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 36px;
+      z-index: 30;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 8px;
+    }
+    .lights-wire::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(212, 175, 55, 0.35);
+    }
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 60% 60%;
+      margin-top: 8px;
+      position: relative;
+      animation: twinkle 2.4s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(3n + 1) {
+      background: #f2de9b;
+      box-shadow: 0 0 14px 4px rgba(242, 222, 155, 0.7);
+      animation-delay: 0s;
+    }
+    .bulb:nth-child(3n + 2) {
+      background: #e07a8e;
+      box-shadow: 0 0 14px 4px rgba(224, 122, 142, 0.6);
+      animation-delay: 0.8s;
+    }
+    .bulb:nth-child(3n + 3) {
+      background: #9ad1b0;
+      box-shadow: 0 0 14px 4px rgba(154, 209, 176, 0.55);
+      animation-delay: 1.4s;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.4; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Glassy festive cards */
+    .festive-card {
+      background: linear-gradient(155deg, rgba(23, 56, 41, 0.84) 0%, rgba(12, 31, 23, 0.9) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Gold shimmer gradient text */
+    .shimmer-text {
+      background: linear-gradient(90deg, #f8f1e1 0%, #f2de9b 30%, #e07a8e 55%, #f2de9b 80%, #f8f1e1 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 220% center; }
+    }
+
+    /* Subtle gold divider */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: rgba(230, 201, 108, 0.85);
+    }
+    .gold-divider::before,
+    .gold-divider::after {
+      content: '';
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.65), transparent);
+    }
+
+    /* Buttons */
+    .btn-gold {
+      background: linear-gradient(135deg, #f2de9b 0%, #d4af37 55%, #b89228 100%);
+      color: #10281d;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.5);
+      filter: brightness(1.06);
+    }
+    .btn-gold:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-burgundy {
+      background: linear-gradient(135deg, #9d2c45 0%, #6b1b2d 100%);
+      color: #fdfaf3;
+      border: 1px solid rgba(230, 201, 108, 0.38);
+      box-shadow: 0 10px 24px rgba(107, 27, 45, 0.45);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .btn-burgundy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(157, 44, 69, 0.62);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366 0%, #1da851 100%);
+      color: #072011;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.32);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .btn-whatsapp:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(37, 211, 102, 0.48);
+    }
+
+    /* Gentle floating & glow */
+    .float-slow {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .romantic-glow {
+      animation: romanticGlow 4.5s ease-in-out infinite;
+    }
+    @keyframes romanticGlow {
+      0%, 100% { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42), 0 0 26px rgba(226, 190, 98, 0.16); }
+      50% { box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48), 0 0 44px rgba(180, 50, 78, 0.32); }
+    }
+
+    /* Orbiting plane animation on landing */
+    .plane-track {
+      position: relative;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(212,175,55,0.2), rgba(242,222,155,0.8), rgba(212,175,55,0.2));
+      border-radius: 999px;
+    }
+    .plane-dot {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      animation: flyAcross 4.2s ease-in-out infinite;
+    }
+    @keyframes flyAcross {
+      0% { left: 4%; opacity: 0.6; }
+      50% { left: 96%; opacity: 1; }
+      100% { left: 4%; opacity: 0.6; }
+    }
+
+    /* Floating ambient hearts */
+    .ambient-heart {
+      position: fixed;
+      bottom: -24px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      animation: riseHeart linear forwards;
+    }
+    @keyframes riseHeart {
+      0% { opacity: 0; transform: translateY(0) scale(0.75) rotate(-8deg); }
+      15% { opacity: 0.5; }
+      85% { opacity: 0.35; }
+      100% { opacity: 0; transform: translateY(-108vh) scale(1.18) rotate(14deg); }
+    }
+
+    /* Pulse ring */
+    .pulse-ring {
+      animation: pulseRing 2.6s ease-in-out infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 10px 24px rgba(212, 175, 55, 0.32), 0 0 0 0 rgba(212, 175, 55, 0.45); }
+      50% { box-shadow: 0 12px 28px rgba(212, 175, 55, 0.45), 0 0 0 11px rgba(212, 175, 55, 0); }
+    }
+
+    /* Chapter-by-chapter reveal */
+    .stage-hidden { display: none; }
+    .stage-reveal {
+      animation: stagePopIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes stagePopIn {
+      from { opacity: 0; transform: translateY(32px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Nav pills */
+    .nav-pill { transition: all 0.25s ease; }
+    .nav-pill.locked { opacity: 0.42; cursor: not-allowed; }
+    .nav-pill.unlocked { opacity: 1; cursor: pointer; }
+    .nav-pill.unlocked:hover { background: rgba(212, 175, 55, 0.24); color: #f2de9b; }
+
+    /* Flirty mini flip-cards */
+    .flip-card {
+      background: rgba(10, 25, 18, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+      cursor: pointer;
+    }
+    .flip-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(242, 222, 155, 0.7);
+    }
+    .flip-card.revealed {
+      background: rgba(107, 27, 45, 0.65);
+      border-color: #f2de9b;
+    }
+
+    /* Quiz option cards */
+    .quiz-option {
+      background: rgba(10, 25, 18, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      transition: all 0.22s ease;
+    }
+    .quiz-option:hover {
+      border-color: rgba(230, 201, 108, 0.8);
+      background: rgba(107, 27, 45, 0.45);
+      transform: translateX(4px);
+    }
+    .quiz-option.selected {
+      border-color: #e6c96c;
+      background: rgba(138, 37, 59, 0.75);
+      box-shadow: 0 0 0 2px rgba(230, 201, 108, 0.35), 0 0 22px rgba(230, 201, 108, 0.22);
+    }
+
+    /* Envelope & Handwritten Letter */
+    .envelope-wrap { perspective: 900px; cursor: pointer; }
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 220px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, #6b1b2d 0%, #4a121f 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(230, 201, 108, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      transition: transform 0.35s ease;
+    }
+    .envelope-wrap:hover .envelope-body { transform: translateY(-5px) scale(1.01); }
+    .envelope-flap {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 118px;
+      background: linear-gradient(180deg, #8a253b 0%, #5e1727 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-radius: 16px 16px 0 0;
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+    .envelope-wrap.opened .envelope-flap { transform: rotateX(175deg); }
+    .wax-seal {
+      position: absolute;
+      top: 90px; left: 50%;
+      transform: translateX(-50%);
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f2de9b, #d4af37 65%, #9c791e 100%);
+      color: #4a121f;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+      z-index: 4;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .envelope-wrap.opened .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+      pointer-events: none;
+    }
+    .letter-paper {
+      background-color: #faf3e3;
+      background-image:
+        repeating-linear-gradient(transparent, transparent 31px, rgba(184, 146, 40, 0.14) 32px),
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08), transparent 60%);
+      color: #2b211a;
+      border: 1px solid rgba(184, 146, 40, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Gift box */
+    .gift-stage { perspective: 900px; cursor: pointer; }
+    .gift-box-visual {
+      position: relative;
+      width: 170px; height: 145px;
+      margin: 0 auto;
+    }
+    .gift-base {
+      position: absolute;
+      bottom: 0; left: 10px;
+      width: 150px; height: 105px;
+      background: linear-gradient(145deg, #8a253b, #5e1727);
+      border-radius: 10px;
+      border: 2px solid rgba(230, 201, 108, 0.45);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .gift-base::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #b89228, #f2de9b, #b89228);
+    }
+    .gift-lid {
+      position: absolute;
+      top: 22px; left: 0;
+      width: 170px; height: 36px;
+      background: linear-gradient(145deg, #9d2c45, #6b1b2d);
+      border-radius: 8px;
+      border: 2px solid rgba(230, 201, 108, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+      z-index: 3;
+    }
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #b89228, #f2de9b, #b89228);
+    }
+    .gift-bow {
+      position: absolute;
+      top: -2px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 30px;
+      z-index: 4;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+    .gift-stage:hover .gift-lid { transform: translateY(-6px) rotate(-2deg); }
+    .gift-stage.opened .gift-lid {
+      transform: translateY(-65px) rotate(-24deg) translateX(-18px);
+      opacity: 0;
+    }
+    .gift-stage.opened .gift-bow {
+      transform: translateX(-50%) translateY(-85px) scale(1.2);
+      opacity: 0;
+    }
+
+    /* Sparkle pop particles */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 16px;
+      animation: sparkleBurst 0.9s ease-out forwards;
+    }
+    @keyframes sparkleBurst {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3); }
+    }
+
+    /* Cute opening Merry Christmas wish overlay */
+    #wish-intro {
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #wish-intro.fade-out {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    @keyframes wishPop {
+      0% { opacity: 0; transform: translateY(18px) scale(0.88); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .wish-pop {
+      animation: wishPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes wreathSpin {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(6deg) scale(1.08); }
+    }
+    .wreath-sway {
+      display: inline-block;
+      animation: wreathSpin 2.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-gold-300 selection:text-forest-950">
+  <!-- Cute Opening Merry Christmas Animation -->
+  <div
+    id="wish-intro"
+    class="fixed inset-0 z-50 flex items-center justify-center px-5 bg-forest-950/92 backdrop-blur-md cursor-pointer"
+    role="button"
+    tabindex="0"
+    aria-label="Merry Christmas wish for Vaibhav"
+  >
+    <div class="wish-pop text-center space-y-4 max-w-sm">
+      <div class="text-6xl sm:text-7xl wreath-sway" aria-hidden="true">🎅🏻</div>
+      <p class="text-xs uppercase tracking-[0.28em] text-gold-200/85">
+        India → UK Wish
+      </p>
+      <h2 class="font-hand text-5xl sm:text-6xl font-bold shimmer-text leading-none">
+        Merry Christmas, Vaibhav!
+      </h2>
+      <p class="text-cream-100/80 text-sm sm:text-base">
+        Saving a little holiday sparkle just for you ❤️
+      </p>
+      <p class="text-[11px] text-gold-200/60 pt-2">
+        Tap to continue
+      </p>
+    </div>
+  </div>
+
+  <!-- Background Snowfall Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Twinkling String Lights -->
+  <div class="lights-wire" aria-hidden="true">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  </div>
+
+  <!-- ==========================================
+       COOL ANIMATED LANDING SCREEN
+       ========================================== -->
+  <section id="landing-screen" class="relative z-20 min-h-screen flex items-center justify-center px-4 sm:px-6 py-16 transition-all duration-500">
+    <div class="festive-card romantic-glow max-w-xl w-full rounded-3xl p-7 sm:p-12 text-center space-y-6">
+      <!-- Top badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy-900/75 border border-gold-400/35 text-xs tracking-widest uppercase text-gold-200">
+        <span>Special Delivery</span>
+        <span aria-hidden="true">✨</span>
+      </div>
+
+      <!-- Animated India -> UK Flight Track -->
+      <div class="max-w-xs mx-auto pt-1">
+        <div class="flex items-center justify-between text-[11px] text-cream-100/75 mb-2 font-medium tracking-wide">
+          <span>🇮🇳 India</span>
+          <span class="text-gold-200/80">~4,200 miles</span>
+          <span>🇬🇧 UK</span>
+        </div>
+        <div class="plane-track">
+          <span class="plane-dot text-sm" aria-hidden="true">✈️</span>
+        </div>
+      </div>
+
+      <div class="text-5xl float-slow" aria-hidden="true">🎄</div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight shimmer-text">
+        A little something for you, Vaibhav.
+      </h1>
+
+      <p class="text-cream-100/85 text-sm sm:text-lg leading-relaxed max-w-md mx-auto">
+        Across all those miles, I wrapped up a little Christmas magic, a few butterflies, and a very obvious soft spot for you.
+      </p>
+
+      <div class="pt-2">
+        <button
+          id="open-surprise-btn"
+          class="btn-gold pulse-ring px-8 py-4 rounded-full text-base sm:text-lg inline-flex items-center gap-2 cursor-pointer"
+        >
+          <span>Open your Christmas surprise</span>
+          <span aria-hidden="true">🎁</span>
+        </button>
+      </div>
+
+      <p class="text-xs text-cream-200/55 pt-1">
+        Tap anywhere for tiny sparkles • Warning: may cause smiling & slight blushing
+      </p>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       MAIN EXPERIENCE (Revealed Chapter by Chapter)
+       Order: 1. Songs -> 2. Letter -> 3. Gift + Flirty Bonus -> 4. Quiz + WhatsApp
+       ========================================== -->
+  <main id="main-content" class="hidden relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-20 pb-24 space-y-12 sm:space-y-16">
+    <!-- Mini Sticky Progress Nav -->
+    <nav class="sticky top-10 z-20 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 py-2 px-3 rounded-full bg-forest-950/80 border border-gold-400/25 backdrop-blur-md max-w-fit mx-auto">
+      <button data-target="soundtrack" class="nav-pill unlocked px-3 py-1 rounded-full text-xs text-gold-200 bg-gold-400/15">
+        1. Songs
+      </button>
+      <button data-target="letter" class="nav-pill locked px-3 py-1 rounded-full text-xs text-cream-100/75">
+        2. Letter 🔒
+      </button>
+      <button data-target="surprise" class="nav-pill locked px-3 py-1 rounded-full text-xs text-cream-100/75">
+        3. Gift 🔒
+      </button>
+      <button data-target="quiz" class="nav-pill locked px-3 py-1 rounded-full text-xs text-cream-100/75">
+        4. Quiz 🔒
+      </button>
+    </nav>
+
+    <!-- Chapter Status Indicator -->
+    <p id="chapter-status" class="text-center text-xs text-gold-200/80 tracking-wide">
+      Chapter 1 of 4 unlocked — press play & stay a while ✨
+    </p>
+
+    <!-- ==========================================
+         SECTION 1 — OUR LITTLE SOUNDTRACK
+         ========================================== -->
+    <section id="soundtrack" class="stage-section stage-reveal festive-card romantic-glow rounded-3xl p-6 sm:p-10">
+      <div class="text-center mb-7">
+        <span class="inline-block px-3 py-1 rounded-full text-xs tracking-wider uppercase bg-burgundy-800/70 text-gold-200 border border-gold-400/25 mb-3">
+          Chapter 1 • Our Little Soundtrack 🎧
+        </span>
+        <h2 class="font-serif text-2xl sm:text-4xl text-cream-50 font-semibold">
+          A few songs that reminded me of you.
+        </h2>
+        <p class="text-cream-100/75 text-sm sm:text-base mt-2 max-w-lg mx-auto">
+          Because sometimes, songs say things better than I ever could. (And yes, I totally smiled while picking these.)
+        </p>
+      </div>
+
+      <!-- Responsive Spotify Embed -->
+      <div class="rounded-2xl overflow-hidden border border-gold-400/25 bg-forest-950/60 shadow-inner">
+        <iframe
+          style="border-radius:12px"
+          src="https://open.spotify.com/embed/playlist/50lbha6sgcHEFQGiFSWUhk?utm_source=generator"
+          width="100%"
+          height="352"
+          frameborder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Spotify playlist for Vaibhav"
+        ></iframe>
+      </div>
+
+      <!-- Direct Spotify Fallback / Action Button -->
+      <div class="text-center mt-6">
+        <a
+          href="https://open.spotify.com/playlist/50lbha6sgcHEFQGiFSWUhk"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold px-7 py-3.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2"
+        >
+          <span>Listen on Spotify</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <p class="text-xs text-cream-200/55 mt-3">
+          Sneak a song or two in there for me — I'll definitely notice.
+        </p>
+      </div>
+
+      <!-- Unlock Section 2 (Letter) -->
+      <div class="text-center mt-8 pt-6 border-t border-gold-400/15">
+        <button
+          id="unlock-letter-btn"
+          class="btn-burgundy pulse-ring px-7 py-3.5 rounded-full text-sm sm:text-base font-medium inline-flex items-center gap-2 cursor-pointer"
+        >
+          <span>Okay, hit play — now read what I wrote you 💌</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 2 — A LITTLE LETTER
+         ========================================== -->
+    <section id="letter" class="stage-section stage-hidden festive-card romantic-glow rounded-3xl p-6 sm:p-10">
+      <div class="text-center mb-7">
+        <span class="inline-block px-3 py-1 rounded-full text-xs tracking-wider uppercase bg-burgundy-800/70 text-gold-200 border border-gold-400/25 mb-3">
+          Chapter 2 • A Little Letter 💌
+        </span>
+        <h2 class="font-serif text-2xl sm:text-4xl text-cream-50 font-semibold">
+          A note from miles away.
+        </h2>
+        <p id="envelope-hint" class="text-cream-100/75 text-sm mt-2">
+          Tap the wax-sealed envelope to open it slowly.
+        </p>
+      </div>
+
+      <!-- Interactive Envelope -->
+      <div id="envelope-trigger" class="envelope-wrap my-4" role="button" tabindex="0" aria-label="Open Christmas letter">
+        <div class="envelope-body flex items-end justify-center pb-6">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">❤</div>
+          <p class="font-hand text-2xl text-gold-200/90 relative z-2">For Vaibhav ♡</p>
+        </div>
+      </div>
+
+      <!-- Revealed Handwritten Letter -->
+      <div id="letter-content" class="hidden mt-8 letter-paper rounded-2xl p-6 sm:p-10 max-w-xl mx-auto stage-reveal">
+        <div class="font-hand text-2xl sm:text-[26px] leading-relaxed space-y-4">
+          <p class="font-semibold text-burgundy-900">Dear Vaibhav,</p>
+          <p>Merry Christmas! ❤️<br />My Santa clause</p>
+          <p>
+            I know this isn't a present you can unwrap, but I hope it still makes you smile. I wanted to send you something that feels a little like me — a few songs, a tiny quiz, and a reminder that you're thought of all the way from here.
+          </p>
+          <p>
+            It's funny how someone can be so far away and still manage to become a pretty lovely part of your day. I won't let that compliment go to your head, obviously. 😌
+          </p>
+          <p>
+            For now, enjoy the playlist (you can add songs for me in that and I'll add more song whenever I listen a song and that reminds me of you), answer my questions properly, and save a little excitement for whenever we meet. I have a feeling that gift will be much more fun to give in person.
+          </p>
+          <p>
+            Have the loveliest Christmas, you. And maybe miss me just a tiny bit?
+          </p>
+          <p class="pt-3 text-right text-burgundy-900 font-semibold">
+            Yours in festive mischief,<br />Me ♡
+          </p>
+        </div>
+
+        <!-- Unlock Section 3 (Gift & Flirty Bonus) -->
+        <div class="text-center mt-8 pt-6 border-t border-burgundy-900/15">
+          <button
+            id="unlock-gift-btn"
+            class="btn-burgundy pulse-ring px-7 py-3.5 rounded-full text-sm sm:text-base font-medium inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span>Ready for your surprise + a secret? 🎁</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 3 — GIFT BOX + FLIRTY SECRET CARDS
+         ========================================== -->
+    <section id="surprise" class="stage-section stage-hidden festive-card romantic-glow rounded-3xl p-6 sm:p-10 text-center">
+      <div class="mb-7">
+        <span class="inline-block px-3 py-1 rounded-full text-xs tracking-wider uppercase bg-burgundy-800/70 text-gold-200 border border-gold-400/25 mb-3">
+          Chapter 3 • Your Surprise & Little Secrets 🎁
+        </span>
+        <h2 class="font-serif text-2xl sm:text-4xl text-cream-50 font-semibold">
+          Go on... unwrap it.
+        </h2>
+        <p id="gift-hint" class="text-cream-100/75 text-sm mt-2">
+          Click the gift box to reveal what's waiting for you.
+        </p>
+      </div>
+
+      <!-- Clickable Gift Box -->
+      <div id="gift-box" class="gift-stage my-6" role="button" tabindex="0" aria-label="Open gift box">
+        <div class="gift-box-visual float-slow">
+          <div class="gift-bow">🎀</div>
+          <div class="gift-lid"></div>
+          <div class="gift-base"></div>
+        </div>
+      </div>
+
+      <!-- Revealed Gift Content -->
+      <div id="gift-reveal" class="hidden max-w-lg mx-auto mt-8 bg-forest-950/65 border border-gold-400/35 rounded-2xl p-6 sm:p-8 space-y-5 stage-reveal">
+        <h3 class="font-serif text-2xl sm:text-3xl text-gold-200 font-semibold">
+          A rain check, but make it a date. ❤️
+        </h3>
+        <p class="text-cream-100/85 text-sm sm:text-base">
+          Your actual present is reserved for the day we meet.
+        </p>
+        <ul class="text-left max-w-xs mx-auto space-y-2 text-sm sm:text-base text-cream-50">
+          <li>• One future surprise.</li>
+          <li>• A lot of laughs.</li>
+          <li>• One very excited gift-giver.</li>
+          <li>• And maybe a hug, if you've earned it.</li>
+        </ul>
+        <p class="text-cream-100/90 text-sm sm:text-base italic">
+          So don't make other plans for all your charm. I might need some of it when we meet. 😉
+        </p>
+
+        <!-- Extra Cute & Flirty Interactive Cards -->
+        <div class="pt-5 border-t border-gold-400/20 space-y-3">
+          <p class="text-xs uppercase tracking-widest text-gold-200/85">
+            Tap these 3 little truths I won't say out loud
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+            <button class="flip-card rounded-xl p-3.5 text-xs sm:text-sm" data-reveal="You're dangerously good at making my day better from 4,200 miles away. 😌">
+              <span class="font-semibold text-gold-200 block mb-1">Truth #1 🔒</span>
+              <span class="text-cream-100/75 card-text">Tap to peek</span>
+            </button>
+            <button class="flip-card rounded-xl p-3.5 text-xs sm:text-sm" data-reveal="I definitely re-read our chats sometimes just to smile like an idiot. ✨">
+              <span class="font-semibold text-gold-200 block mb-1">Truth #2 🔒</span>
+              <span class="text-cream-100/75 card-text">Tap to peek</span>
+            </button>
+            <button class="flip-card rounded-xl p-3.5 text-xs sm:text-sm" data-reveal="When we finally meet, you owe me one ridiculously long hug. No excuses. ❤️">
+              <span class="font-semibold text-gold-200 block mb-1">Truth #3 🔒</span>
+              <span class="text-cream-100/75 card-text">Tap to peek</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Unlock Section 4 (Final Quiz) -->
+        <div class="pt-5">
+          <button
+            id="unlock-quiz-btn"
+            class="btn-gold pulse-ring px-7 py-3.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span>One last chapter: Your Flirty Quiz 😉</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 4 (LAST) — ROMANTIC QUIZ + WHATSAPP SEND
+         ========================================== -->
+    <section id="quiz" class="stage-section stage-hidden festive-card romantic-glow rounded-3xl p-6 sm:p-10">
+      <div class="text-center mb-7">
+        <span class="inline-block px-3 py-1 rounded-full text-xs tracking-wider uppercase bg-burgundy-800/70 text-gold-200 border border-gold-400/25 mb-3">
+          Final Chapter • Just Between Us 😉
+        </span>
+        <h2 class="font-serif text-2xl sm:text-4xl text-cream-50 font-semibold">
+          Answer honestly... I'm reading every word.
+        </h2>
+        <p class="text-cream-100/75 text-sm sm:text-base mt-2 max-w-lg mx-auto">
+          Four tiny questions before you go. At the end, hit send and drop your answers straight into my WhatsApp.
+        </p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div id="quiz-progress-wrap" class="max-w-md mx-auto mb-7">
+        <div class="flex justify-between text-xs text-gold-200/85 mb-2">
+          <span id="quiz-step-label">Question 1 of 4</span>
+          <span id="quiz-percent-label">25%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-forest-950/80 overflow-hidden border border-gold-400/20">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-gold-400 to-gold-200 transition-all duration-500" style="width: 25%"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Quiz Container -->
+      <div id="quiz-body" class="max-w-lg mx-auto transition-all duration-300"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center pt-4 space-y-2 text-xs sm:text-sm text-cream-200/60">
+      <div class="gold-divider text-base">✦</div>
+      <p>Made with a little Christmas magic, from India to the UK. ♡</p>
+    </footer>
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. SOFT SNOWFALL CANVAS
+    // ==========================================
+    // Cute opening Merry Christmas wish dismissal
+    const wishIntro = document.getElementById('wish-intro');
+    let wishDismissed = false;
+    function dismissWishIntro() {
+      if (wishDismissed || !wishIntro) return;
+      wishDismissed = true;
+      const rect = wishIntro.getBoundingClientRect();
+      burstSparkles(rect.width / 2, rect.height / 2, ['🎄', '🎅🏻', '✨', '❤️']);
+      wishIntro.classList.add('fade-out');
+      setTimeout(() => wishIntro.remove(), 700);
+    }
+    if (wishIntro) {
+      wishIntro.addEventListener('click', dismissWishIntro);
+      wishIntro.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') dismissWishIntro();
+      });
+      setTimeout(dismissWishIntro, 2800);
+    }
+
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initSnowflakes() {
+      const count = Math.min(85, Math.floor(window.innerWidth / 15));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.6 + 0.8,
+        speed: Math.random() * 0.85 + 0.3,
+        drift: Math.random() * 0.5 - 0.25,
+        opacity: Math.random() * 0.55 + 0.25,
+      }));
+    }
+
+    function animateSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(253, 250, 243, ${f.opacity})`;
+        ctx.fill();
+
+        f.y += f.speed;
+        f.x += f.drift;
+        if (f.y > canvas.height + 6) {
+          f.y = -6;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x > canvas.width + 6) f.x = -6;
+        if (f.x < -6) f.x = canvas.width + 6;
+      }
+      requestAnimationFrame(animateSnow);
+    }
+
+    resizeCanvas();
+    initSnowflakes();
+    animateSnow();
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initSnowflakes();
+    });
+
+    // Sparkle burst helper
+    function burstSparkles(x, y, emojis = ['✨', '🎄', '♡', '⭐']) {
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('span');
+        el.className = 'sparkle-particle';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.4;
+        const dist = 55 + Math.random() * 75;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 950);
+      }
+    }
+
+    // Subtle sparkle on tapping anywhere
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button') || e.target.closest('a') || e.target.closest('#envelope-trigger') || e.target.closest('#gift-box')) return;
+      if (Math.random() > 0.35) {
+        const dot = document.createElement('span');
+        dot.className = 'sparkle-particle';
+        dot.textContent = Math.random() > 0.45 ? '✨' : '♡';
+        dot.style.fontSize = '13px';
+        dot.style.color = '#f2de9b';
+        dot.style.left = `${e.clientX}px`;
+        dot.style.top = `${e.clientY}px`;
+        dot.style.setProperty('--dx', `${(Math.random() - 0.5) * 40}px`);
+        dot.style.setProperty('--dy', `${-20 - Math.random() * 25}px`);
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 900);
+      }
+    });
+
+    // Gentle ambient rising hearts
+    setInterval(() => {
+      const h = document.createElement('span');
+      h.className = 'ambient-heart';
+      h.textContent = ['♡', '✦', '✨'][Math.floor(Math.random() * 3)];
+      h.style.left = `${Math.random() * 94 + 3}vw`;
+      h.style.fontSize = `${12 + Math.random() * 10}px`;
+      h.style.color = Math.random() > 0.5 ? '#f2de9b' : '#e07a8e';
+      h.style.animationDuration = `${7 + Math.random() * 5}s`;
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 12500);
+    }, 1800);
+
+    // ==========================================
+    // 2. CHAPTER-BY-CHAPTER UNLOCK SYSTEM
+    // ==========================================
+    const unlockedSections = new Set(['soundtrack']);
+    const chapterLabels = {
+      soundtrack: 'Chapter 1 of 4 unlocked — press play & stay a while ✨',
+      letter: 'Chapter 2 of 4 unlocked — open it slowly 💌',
+      surprise: 'Chapter 3 of 4 unlocked — unwrap your gift & secrets 🎁',
+      quiz: 'Final Chapter unlocked — answer honestly 😉',
+    };
+
+    function unlockSection(sectionId, label) {
+      const el = document.getElementById(sectionId);
+      if (!el) return;
+
+      unlockedSections.add(sectionId);
+      el.classList.remove('stage-hidden');
+      el.classList.add('stage-reveal');
+
+      const pill = document.querySelector(`.nav-pill[data-target="${sectionId}"]`);
+      if (pill) {
+        pill.classList.remove('locked', 'text-cream-100/75');
+        pill.classList.add('unlocked', 'text-gold-200', 'bg-gold-400/15');
+        pill.textContent = label;
+      }
+
+      document.getElementById('chapter-status').textContent = chapterLabels[sectionId] || '';
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+
+    document.querySelectorAll('.nav-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.dataset.target;
+        if (unlockedSections.has(target)) {
+          document.getElementById(target).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Landing -> Chapter 1 (Songs)
+    const openSurpriseBtn = document.getElementById('open-surprise-btn');
+    const landingScreen = document.getElementById('landing-screen');
+    const mainContent = document.getElementById('main-content');
+
+    openSurpriseBtn.addEventListener('click', (e) => {
+      burstSparkles(e.clientX, e.clientY, ['🎄', '✨', '❤️', '🎁']);
+      landingScreen.style.opacity = '0';
+      landingScreen.style.transform = 'scale(0.97)';
+      setTimeout(() => {
+        landingScreen.classList.add('hidden');
+        mainContent.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 420);
+    });
+
+    // Chapter 1 -> Chapter 2 (Letter)
+    document.getElementById('unlock-letter-btn').addEventListener('click', (e) => {
+      burstSparkles(e.clientX, e.clientY, ['💌', '✨', '❤️']);
+      unlockSection('letter', '2. Letter');
+    });
+
+    // ==========================================
+    // 3. ENVELOPE & LETTER
+    // ==========================================
+    const envelopeTrigger = document.getElementById('envelope-trigger');
+    const letterContent = document.getElementById('letter-content');
+    const envelopeHint = document.getElementById('envelope-hint');
+    let letterOpened = false;
+
+    function openEnvelope() {
+      if (letterOpened) return;
+      letterOpened = true;
+      envelopeTrigger.classList.add('opened');
+      envelopeHint.textContent = 'Opened with love ♡';
+      const rect = envelopeTrigger.getBoundingClientRect();
+      burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['💌', '✨', '❤️']);
+      setTimeout(() => {
+        letterContent.classList.remove('hidden');
+        letterContent.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 450);
+    }
+
+    envelopeTrigger.addEventListener('click', openEnvelope);
+    envelopeTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openEnvelope();
+    });
+
+    // Chapter 2 -> Chapter 3 (Gift)
+    document.getElementById('unlock-gift-btn').addEventListener('click', (e) => {
+      burstSparkles(e.clientX, e.clientY, ['🎁', '✨', '🎀']);
+      unlockSection('surprise', '3. Gift');
+    });
+
+    // ==========================================
+    // 4. GIFT BOX & FLIRTY TRUTH CARDS
+    // ==========================================
+    const giftBox = document.getElementById('gift-box');
+    const giftReveal = document.getElementById('gift-reveal');
+    const giftHint = document.getElementById('gift-hint');
+    let giftOpened = false;
+
+    function openGift() {
+      if (giftOpened) return;
+      giftOpened = true;
+      giftBox.classList.add('opened');
+      giftHint.textContent = 'Surprise unwrapped!';
+      const rect = giftBox.getBoundingClientRect();
+      burstSparkles(rect.left + rect.width / 2, rect.top + 40, ['🎁', '✨', '🎉', '❤️']);
+      setTimeout(() => {
+        giftReveal.classList.remove('hidden');
+        giftReveal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 480);
+    }
+
+    giftBox.addEventListener('click', openGift);
+    giftBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openGift();
+    });
+
+    // Flirty truth flip cards
+    document.querySelectorAll('.flip-card').forEach((card, idx) => {
+      card.addEventListener('click', (e) => {
+        card.classList.add('revealed');
+        card.innerHTML = `
+          <span class="font-semibold text-gold-200 block mb-1">Truth #${idx + 1} ❤️</span>
+          <span class="text-cream-50 leading-relaxed">${card.dataset.reveal}</span>
+        `;
+        burstSparkles(e.clientX, e.clientY, ['❤️', '✨', '😌']);
+      });
+    });
+
+    // Chapter 3 -> Chapter 4 (Last: Quiz)
+    document.getElementById('unlock-quiz-btn').addEventListener('click', (e) => {
+      burstSparkles(e.clientX, e.clientY, ['😉', '✨', '❤️']);
+      unlockSection('quiz', '4. Quiz');
+    });
+
+    // ==========================================
+    // 5. FINAL ROMANTIC QUIZ + WHATSAPP SEND
+    // ==========================================
+    const WHATSAPP_NUMBER = '919587686203';
+
+    const quizData = [
+      {
+        question: 'If I flew over to the UK tonight, what are we doing first?',
+        options: [
+          'A long cozy walk, cold hands, and stealing yours for warmth.',
+          'Late-night food date where we forget our phones exist.',
+          'A ridiculously long hug first — everything else can wait.',
+          'Driving around with our playlist on and no destination.',
+        ],
+      },
+      {
+        question: 'Be honest... what makes you smile the most about us?',
+        options: [
+          'The way we can talk about literally anything for hours.',
+          'The playful teasing (even though I totally win every time).',
+          'Knowing someone miles away is thinking about you.',
+          'All of it — I’m just trying not to blush right now.',
+        ],
+      },
+      {
+        question: 'When I finally hand you your Christmas gift in person, what do I get in return?',
+        options: [
+          'A proper hug that lasts a few seconds too long.',
+          'A cheeky smile and a "you really shouldn’t have."',
+          'You planning our next date immediately.',
+          'A hug, a compliment, and your undivided attention.',
+        ],
+      },
+      {
+        question: 'Quick confession: did this little website make you smile?',
+        options: [
+          'Way too much. I might be blushing right now.',
+          'Yes, you’re officially dangerously cute.',
+          'Trying to act cool, but yes, definitely.',
+          '10/10 — now hurry up and let me hug you.',
+        ],
+      },
+    ];
+
+    let currentStep = 0;
+    const selectedAnswers = [];
+
+    const quizBody = document.getElementById('quiz-body');
+    const progressWrap = document.getElementById('quiz-progress-wrap');
+    const stepLabel = document.getElementById('quiz-step-label');
+    const percentLabel = document.getElementById('quiz-percent-label');
+    const progressBar = document.getElementById('quiz-progress-bar');
+
+    function renderQuizQuestion() {
+      progressWrap.classList.remove('hidden');
+      const total = quizData.length;
+      const pct = Math.round(((currentStep + 1) / total) * 100);
+      stepLabel.textContent = `Question ${currentStep + 1} of ${total}`;
+      percentLabel.textContent = `${pct}%`;
+      progressBar.style.width = `${pct}%`;
+
+      const q = quizData[currentStep];
+      quizBody.style.opacity = '0';
+      quizBody.style.transform = 'translateY(10px)';
+
+      setTimeout(() => {
+        quizBody.innerHTML = `
+          <div class="space-y-4">
+            <h3 class="font-serif text-xl sm:text-2xl text-cream-50 text-center mb-5">
+              ${q.question}
+            </h3>
+            <div class="space-y-3">
+              ${q.options
+                .map(
+                  (opt, idx) => `
+                  <button
+                    class="quiz-option w-full text-left px-5 py-4 rounded-2xl text-sm sm:text-base text-cream-50 flex items-center gap-3 cursor-pointer"
+                    data-index="${idx}"
+                  >
+                    <span class="w-7 h-7 rounded-full border border-gold-400/50 text-gold-200 flex items-center justify-center text-xs shrink-0">
+                      ${String.fromCharCode(65 + idx)}
+                    </span>
+                    <span>${opt}</span>
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+
+        quizBody.style.opacity = '1';
+        quizBody.style.transform = 'translateY(0)';
+
+        quizBody.querySelectorAll('.quiz-option').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            btn.classList.add('selected');
+            selectedAnswers[currentStep] = q.options[Number(btn.dataset.index)];
+            burstSparkles(e.clientX, e.clientY, ['✨', '♡']);
+
+            setTimeout(() => {
+              if (currentStep < quizData.length - 1) {
+                currentStep++;
+                renderQuizQuestion();
+              } else {
+                renderQuizResult();
+              }
+            }, 340);
+          });
+        });
+      }, 170);
+    }
+
+    function renderQuizResult() {
+      progressWrap.classList.add('hidden');
+
+      const messageText =
+        `Merry Christmas! Here are my answers from the surprise website ❤️\n\n` +
+        quizData
+          .map((q, i) => `Q${i + 1}: ${q.question}\nA: ${selectedAnswers[i]}`)
+          .join('\n\n') +
+        `\n\nNow I expect my hug when we meet 😉`;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
+
+      quizBody.innerHTML = `
+        <div class="bg-forest-950/65 border border-gold-400/35 rounded-2xl p-6 sm:p-7 space-y-5 stage-reveal">
+          <div class="text-center">
+            <div class="text-3xl mb-2">💌✨</div>
+            <h3 class="font-serif text-2xl text-gold-200 font-semibold">
+              All Done, Handsome!
+            </h3>
+            <p class="text-xs sm:text-sm text-cream-100/75 mt-1">
+              Distance is annoying, but at least it gave me an excuse to make this for you. Merry Christmas, you. ❤️
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            ${quizData
+              .map(
+                (q, i) => `
+                <div class="bg-forest-900/70 border border-gold-400/20 rounded-xl p-4">
+                  <p class="text-xs text-gold-200/80 mb-1">Q${i + 1}: ${q.question}</p>
+                  <p class="text-sm sm:text-base text-cream-50 font-medium">${selectedAnswers[i]}</p>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+
+          <!-- Primary WhatsApp Send Button -->
+          <div class="pt-2 text-center space-y-3">
+            <a
+              href="${waUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-whatsapp pulse-ring w-full sm:w-auto px-8 py-4 rounded-full text-sm sm:text-base inline-flex items-center justify-center gap-2"
+            >
+              <span>Send My Answers on WhatsApp</span>
+              <span aria-hidden="true">💬</span>
+            </a>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <button
+                id="copy-answers-btn"
+                class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-gold-400/20 border border-gold-300/45 text-gold-200 hover:bg-gold-400/30 transition cursor-pointer"
+              >
+                Copy answers 📋
+              </button>
+              <button
+                id="restart-quiz-btn"
+                class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-gold-400/35 text-cream-100 hover:bg-forest-800/70 transition cursor-pointer"
+              >
+                Restart quiz
+              </button>
+            </div>
+            <p id="copy-confirm-msg" class="hidden text-xs text-gold-300">
+              Copied! Go paste them in her chat 😉
+            </p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('copy-answers-btn').addEventListener('click', (e) => {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = messageText;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand('copy');
+          document.getElementById('copy-confirm-msg').classList.remove('hidden');
+          burstSparkles(e.clientX, e.clientY, ['❤️', '✨', '💌']);
+        } catch (err) {
+          // Silent fallback
+        }
+        document.body.removeChild(tempArea);
+      });
+
+      document.getElementById('restart-quiz-btn').addEventListener('click', () => {
+        currentStep = 0;
+        selectedAnswers.length = 0;
+        renderQuizQuestion();
+      });
+    }
+
+    renderQuizQuestion();
+  </script>
+</body>
+</html>
