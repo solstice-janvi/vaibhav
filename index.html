@@ -311,6 +311,25 @@
       border-color: #f2de9b;
     }
 
+    /* Scratch-off naughty/cute coupon card */
+    .scratch-wrap {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px dashed rgba(242, 222, 155, 0.65);
+      background: linear-gradient(135deg, #4a121f, #173829);
+    }
+    #scratch-canvas {
+      display: block;
+      width: 100%;
+      height: 120px;
+      touch-action: none;
+      cursor: grab;
+    }
+    #scratch-canvas:active {
+      cursor: grabbing;
+    }
+
     /* Quiz option cards */
     .quiz-option {
       background: rgba(10, 25, 18, 0.65);
@@ -555,7 +574,7 @@
       </h1>
 
       <p class="text-cream-100/85 text-sm sm:text-lg leading-relaxed max-w-md mx-auto">
-        Across all those miles, I wrapped up a little Christmas magic, a few butterflies, and a very obvious soft spot for you.
+        Okay, no formal speeches. Just me, a playlist, mild teasing, and an unreasonable amount of excitement to finally bully you in person.
       </p>
 
       <div class="pt-2">
@@ -759,6 +778,37 @@
         <p class="text-cream-100/90 text-sm sm:text-base italic">
           So don't make other plans for all your charm. I might need some of it when we meet. 😉
         </p>
+
+        <!-- Scratch-off bonus voucher -->
+        <div class="pt-2 space-y-2">
+          <p class="text-xs uppercase tracking-widest text-gold-200/85">
+            Scratch the silver foil (don't be gentle) 🪙
+          </p>
+          <div class="scratch-wrap relative">
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center pointer-events-none">
+              <span class="text-xs uppercase tracking-widest text-gold-200">Official Redeemable Voucher</span>
+              <span class="font-hand text-3xl text-cream-50 mt-1">1x Skip-the-Argument + Extra Long Hug 🫂</span>
+              <span class="text-[11px] text-cream-200/70">Valid only when you stop acting mysterious.</span>
+            </div>
+            <canvas id="scratch-canvas" aria-label="Scratch to reveal bonus voucher"></canvas>
+          </div>
+        </div>
+
+        <!-- Cheeky Blushing Meter -->
+        <div class="bg-forest-900/60 border border-gold-400/20 rounded-2xl p-4 space-y-2">
+          <div class="flex justify-between text-xs text-gold-200">
+            <span>Honest Blush Meter</span>
+            <span id="blush-readout">69% — suspiciously high 😏</span>
+          </div>
+          <input
+            id="blush-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="69"
+            class="w-full accent-amber-300 cursor-pointer"
+          />
+        </div>
 
         <!-- Extra Cute & Flirty Interactive Cards -->
         <div class="pt-5 border-t border-gold-400/20 space-y-3">
@@ -1084,11 +1134,69 @@
       });
     });
 
+    // Scratch-off foil voucher logic
+    function initScratchVoucher() {
+      const sc = document.getElementById('scratch-canvas');
+      if (!sc) return;
+      const sctx = sc.getContext('2d');
+      const rect = sc.getBoundingClientRect();
+      sc.width = Math.max(260, Math.floor(rect.width || 420));
+      sc.height = 120;
+
+      const grad = sctx.createLinearGradient(0, 0, sc.width, sc.height);
+      grad.addColorStop(0, '#d8dee9');
+      grad.addColorStop(0.5, '#f2de9b');
+      grad.addColorStop(1, '#9aa5b1');
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, sc.width, sc.height);
+
+      sctx.fillStyle = '#10281d';
+      sctx.font = '600 15px Inter, sans-serif';
+      sctx.textAlign = 'center';
+      sctx.fillText('SCRATCH ME ✨ (finger or mouse)', sc.width / 2, sc.height / 2 + 5);
+
+      let scratching = false;
+      function scratchAt(clientX, clientY) {
+        const r = sc.getBoundingClientRect();
+        const x = ((clientX - r.left) / r.width) * sc.width;
+        const y = ((clientY - r.top) / r.height) * sc.height;
+        sctx.globalCompositeOperation = 'destination-out';
+        sctx.beginPath();
+        sctx.arc(x, y, 22, 0, Math.PI * 2);
+        sctx.fill();
+      }
+
+      sc.addEventListener('pointerdown', (e) => { scratching = true; scratchAt(e.clientX, e.clientY); });
+      window.addEventListener('pointerup', () => { scratching = false; });
+      sc.addEventListener('pointermove', (e) => { if (scratching) scratchAt(e.clientX, e.clientY); });
+    }
+
+    // Cheeky blush slider readout
+    const blushSlider = document.getElementById('blush-slider');
+    const blushReadout = document.getElementById('blush-readout');
+    if (blushSlider && blushReadout) {
+      blushSlider.addEventListener('input', () => {
+        const v = Number(blushSlider.value);
+        let tag = 'liar, try again 🙄';
+        if (v >= 85) tag = 'caught red-handed, handsome 🔥';
+        else if (v >= 60) tag = 'suspiciously high 😏';
+        else if (v >= 30) tag = 'warming up 👀';
+        blushReadout.textContent = `${v}% — ${tag}`;
+      });
+    }
+
     // Chapter 3 -> Chapter 4 (Last: Quiz)
     document.getElementById('unlock-quiz-btn').addEventListener('click', (e) => {
       burstSparkles(e.clientX, e.clientY, ['😉', '✨', '❤️']);
       unlockSection('quiz', '4. Quiz');
     });
+
+    // Wrap openGift to also initialize the scratch voucher once revealed
+    const originalOpenGift = openGift;
+    openGift = function () {
+      originalOpenGift();
+      setTimeout(initScratchVoucher, 520);
+    };
 
     // ==========================================
     // 5. FINAL ROMANTIC QUIZ + WHATSAPP SEND
@@ -1097,12 +1205,12 @@
 
     const quizData = [
       {
-        question: 'If I flew over to the UK tonight, what are we doing first?',
+        question: 'If I teleported to the UK right now, what’s your first move?',
         options: [
-          'A long cozy walk, cold hands, and stealing yours for warmth.',
-          'Late-night food date where we forget our phones exist.',
-          'A ridiculously long hug first — everything else can wait.',
-          'Driving around with our playlist on and no destination.',
+          'Pretend to be chill, then immediately cave for a massive hug.',
+          'Drag you for food before you complain about being hungry.',
+          'Steal your hoodie and refuse to give it back.',
+          'Long walk + chaotic talking until we’re both freezing.',
         ],
       },
       {
@@ -1205,13 +1313,13 @@
 
     function renderQuizResult() {
       progressWrap.classList.add('hidden');
-
+      const blushVal = blushSlider ? blushSlider.value : '69';
       const messageText =
         `Merry Christmas! Here are my answers from the surprise website ❤️\n\n` +
         quizData
           .map((q, i) => `Q${i + 1}: ${q.question}\nA: ${selectedAnswers[i]}`)
           .join('\n\n') +
-        `\n\nNow I expect my hug when we meet 😉`;
+        `\n\nHonest Blush Meter: ${blushVal}%\nNow I expect my hug when we meet 😉`;
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
 
